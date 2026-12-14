@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint."
+type: generic
+title: "Complete subalgebras of ultralaver forcing"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+version: "1.0"
+date-released: "2026-12-15"
+url: "https://ghoulrabbit.github.io/ultralaver-subalgebras/"
+repository-code: "https://github.com/GhoulRabbit/ultralaver-subalgebras"

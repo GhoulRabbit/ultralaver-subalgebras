@@ -1,0 +1,5 @@
+labeled three-element orders: 19
+comparisons with productive cycles: 28899
+comparisons with translated periodic tails: 15876
+product comparisons with exhaustive factor assignments: 961
+negative controls: distinct lags and both missing-component obstructions passed
