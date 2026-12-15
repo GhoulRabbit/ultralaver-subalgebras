@@ -43,17 +43,17 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Complete subalgebras of ultralaver forcing\par}
 \vspace{5pt}{\large Zirun Nie\par}
 Qiuzhen College, Tsinghua University\par
-15 December 2026 \quad Version 1.0
+15 December 2026 \quad Version 2.0
 \end{center}
 
 \noindent\textbf{Abstract.}
-We prove that the Boolean completions of ultralaver forcings with $P$-point labels are closed under taking atomless complete subalgebras. Under a projection, several stems may induce the same ultrafilter on the subalgebra. After repetitions are suppressed, the next change has a unique distribution, independent of the stem. This recovers the projected generic as a branch and gives a criterion for minimal degrees. If the labels depend only on the level, the extension contains a real of minimal degree over the ground model exactly when the labels meet infinitely many near-coherence classes. For level systems we characterize complete embeddability by increasing subsequences in the Rudin--Keisler order. For isomorphism, a translation of tails is necessary and sufficient, even for weak $P$-points.
+Every atomless complete subalgebra of the Boolean completion of an ultralaver forcing with $P$-point labels is again the completion of such a forcing. We obtain its labels as Rudin--Keisler images at strictly increasing source depths. A projection can conceal arbitrarily many steps of a branch. We recover the projected algebra from the successive changes of state and use the finitely many possible arrivals at each change, after thinning, to bound function names by names in the subalgebra. A single bound works eventually below a direct refinement of every condition. For labels depending only on the level, the extension contains a real of minimal degree exactly when the labels meet infinitely many near-coherence classes. Complete embeddings between level systems are characterized by increasing subsequences in the Rudin--Keisler order, and isomorphism by agreement of label types on translated tails. The embedding criterion requires only weak $P$-points in the target.
 
 \section{Three ways to read a branch}
 
-Suppose that a tree chooses successive integers according to a fixed Ramsey ultrafilter. Keeping the even entries of a generic branch gives another generic and loses information. Dropping just the first entry also gives a generic, but loses no information about the extension. A third possibility appears if each node has its own Ramsey ultrafilter and no two of these ultrafilters are isomorphic. Then every new real recovers the entire extension. The first and third phenomena occur in Judah and Shelah's work on minimal degrees \cite[\S\S1--2]{js}.
+Suppose a tree chooses successive integers according to a fixed Ramsey ultrafilter. Keeping the even entries of a generic branch gives another generic and loses information. Dropping just the first entry also gives a generic, but the missing integer can be supplied in the ground model. A third possibility arises when each node has its own Ramsey ultrafilter and no two of these ultrafilters are isomorphic. Then every new real recovers the entire extension. The first and third phenomena occur in Judah and Shelah's work on minimal degrees \cite[\S\S1--2]{js}.
 
-We ask what a complete subalgebra can see of the branch. In particular, could a single forcing admitting the first operation also contain a subalgebra exhibiting the third? The answer depends on how many near-coherence classes occur. The order in which individual types occur controls isomorphism.
+Can a single forcing admit the first operation and also contain a complete subalgebra exhibiting the third? A fixed subsequence of levels might look like the natural way to find such a subalgebra. Yet this would still attach the same label to every node at a given output level. The freedom to choose the next input level \emph{after} seeing the previous output will make the difference.
 
 All ultrafilters used as tree labels are nonprincipal on a countably infinite set. A system $\U=(U_s:s\in\seq)$ assigns one such ultrafilter on $\omega$ to each finite sequence. In $\La(\U)$ the successors of $s$, from the stem onwards, must form a member of $U_s$. Write $\B(\U)=\RO(\La(\U))$. In a \emph{level system} the label is $U_n$ at every node of length $n$. For a single constant label we write $\B(U)$.
 
@@ -62,7 +62,11 @@ Recall that $f_*U=\{A:f^{-1}[A]\in U\}$ and $V\rk U$ means $V=f_*U$ for some fun
 \begin{theorem}\label{main}
 Let $\U$ be a system of $P$-points.
 \begin{enumerate}
-\item Every atomless complete subalgebra of $\B(\U)$ is isomorphic to some $\B(\V)$, with each $V_t$ a nonprincipal Rudin--Keisler image of some $U_s$.
+\item Every atomless complete subalgebra of $\B(\U)$ is isomorphic to some $\B(\V)$ for which there is a map $\rho:\seq\to\seq$ satisfying
+\[
+               V_t\rk U_{\rho(t)},\qquad
+               |\rho(t)|<|\rho(\ch{t}{i})|\qquad(t\in\seq,\ i<\omega).
+\]
 \item If $x$ is generic and $M\subsetneq N\subseteq M[x]$ is an intermediate model of $\mathrm{ZFC}$, then $N$ is generated over $M$ by a branch for such a system. Every function in $\Om\cap M[x]$ is eventually dominated by one in $\Om\cap N$.
 \item For a level system, the following are equivalent.
 \begin{enumerate}
@@ -73,12 +77,12 @@ Let $\U$ be a system of $P$-points.
 \end{enumerate}
 \end{theorem}
 
-Here simple means having no proper atomless complete subalgebra. Complete embeddings preserve the unit and arbitrary joins. The last equivalence gives the same answer in every generic extension by the given system. The algebraic assertions are theorems of $\mathrm{ZFC}$ with the indicated hypotheses on the labels. We use transitive ground models $M$ and set forcing. As usual, generic arguments can be read as forcing arguments, and the algebraic conclusions require no assumption that a countable transitive model exists. All systems, choices of maps and comparisons of ground ultrafilters are taken in the ground model.
+The witnesses $\rho(t)$ in part~(1) increase in length along each branch. No nesting of these witnesses is required. The bound in part~(2) comes from a uniform statement about names, Proposition~\ref{direct-bound}. By a simple algebra we mean one having no proper atomless complete subalgebra. A complete embedding is an injective Boolean homomorphism preserving the unit and arbitrary joins. The last equivalence gives the same answer in every generic extension by the given system. The algebraic assertions are theorems of $\mathrm{ZFC}$ with the indicated hypotheses on the labels. We use transitive ground models $M$ and set forcing. As usual, generic arguments can be read as forcing arguments, and the algebraic conclusions require no assumption that a countable transitive model exists. All systems, choices of maps and comparisons of ground ultrafilters are taken in the ground model.
 
 \begin{theorem}\label{level}
 Let $\U,\V$ be level systems.
 \begin{enumerate}
-\item If all labels are $P$-points, $\B(\V)$ completely embeds into $\B(\U)$ if and only if, for some $b<\omega$, there is a strictly increasing $j:[b,\omega)\to\omega$ with
+\item If the labels of $\U$ are $P$-points and those of $\V$ are weak $P$-points, $\B(\V)$ completely embeds into $\B(\U)$ if and only if, for some $b<\omega$, there is a strictly increasing $j:[b,\omega)\to\omega$ with
 \[
                     V_n\rk U_{j(n)}\qquad(n\ge b).
 \]
@@ -89,7 +93,7 @@ Let $\U,\V$ be level systems.
 \end{enumerate}
 \end{theorem}
 
-Here $U\rke V$ means mutual reducibility. A weak $P$-point is outside the closure of every countable set of other nonprincipal ultrafilters in $\omega^*$. Every $P$-point has this property. Part~2 will follow from a description of individual isomorphisms. In particular, two labels suffice in $\mathrm{ZFC}$ to give continuum many homogeneous, $\sigma$-centered completions that completely embed into one another and have no isomorphic nonzero intervals in different members.
+In part~(1) we call $\U$ the source of the input digits and $\V$ the target, so that the Boolean embedding goes in the opposite direction. Here $U\rke V$ means mutual reducibility. A weak $P$-point is outside the closure of every countable set of other nonprincipal ultrafilters in $\omega^*$. Every $P$-point has this property. Part~2 will follow from a description of individual isomorphisms. In particular, two labels suffice in $\mathrm{ZFC}$ to give continuum many homogeneous, $\sigma$-centered completions that completely embed into one another and have no isomorphic nonzero intervals in different members.
 
 \subsection{Related results}
 Groszek \cite{gro} gave sufficient conditions for minimality in tree forcing. Judah and Shelah \cite[Definition 2.1]{js} allow the ultrafilter to vary from node to node. We use the term ultralaver forcing of Goldstern, Kellner, Shelah and Wohofsky \cite{gksw}. The associated countable space of stems has long been studied under the name $\mathrm{Seq}$. Dow, Gubbi and Szymański \cite{dgs} used weak $P$-points to construct rigid Stone spaces. Their separation theorem and their argument with immediate successors are central to our isomorphism result. Vaughan \cite[Lemma 2.2]{vau} extracted a Rudin--Keisler reduction from continuity at a moving node. Our subalgebra theorem must also handle nodes at which a map is constant on almost all successors, and codomains for which no tree presentation has yet been given.
@@ -150,7 +154,9 @@ Write $K_{\U}=\St(\B(\U))$, $D_{\U}=\{\pnt_s:s\in\seq\}$ and $\seg b=\{u:b\in u\
 \end{equation}
 The forward direction follows by omitting a required successor at a proper ancestor, and the reverse by restricting $T$. Thus $D_{\U}$ is the space $\mathrm{Seq}(\U)$ in which a set is open if it contains a large set of children of each of its nodes. Indeed, \eqref{ultralim} gives one direction and inside any such set we can grow a tree from each node.
 
-We will use $K_{\U}=\beta D_{\U}$. To see this directly, for disjoint open sets of the dense subspace lift them to open sets of $K_{\U}$. The lifts are disjoint by density and have disjoint closures because $K_{\U}$ is extremally disconnected. Hence disjoint closed sets of the countable regular space $D_{\U}$ have disjoint closures in $K_{\U}$, by normality. This is the Stone--Čech criterion.
+We identify $\B(\U)$ with the algebra of clopen subsets of $D_{\U}$. Indeed, a clopen of $D_{\U}$ and its complement lift to disjoint open sets of $K_{\U}$ by density. Their closures are disjoint and open by extremal disconnectedness, and together cover $K_{\U}$. This gives a unique clopen extension. In particular, a join on $D_{\U}$ is the closure of the union of the corresponding clopens. The closure of any open set of stems is clopen as well.
+
+The same argument shows that disjoint open subsets of $D_{\U}$ have disjoint closures in $K_{\U}$. The countable regular space $D_{\U}$ is normal, so this also holds for disjoint closed subsets. The Stone--Čech criterion gives $K_{\U}=\beta D_{\U}$.
 
 \subsection{Two facts about maps of ultrafilters}
 A $P$-point $U$ makes any function into a countable set either constant or finite-to-one on a member of $U$. In the nonconstant case take a pseudointersection of the complements of the fibers. Nonprincipal images of $P$-points are $P$-points, by pulling back countably many sets and taking the image of a pseudointersection. Also a $P$-point is weak. For each other free ultrafilter in a countable list choose a member of $U$ it omits, then take a pseudointersection.
@@ -188,7 +194,7 @@ If all $U_s$ are $P$-points, there is a nonprincipal $P$-point $W_a$ on $D$ for 
 Each $W_a$ occurs at an active stem.
 \end{proposition}
 \begin{proof}
-If no occurrence of $a$ were active, a tree with every state from its stem onwards equal to $a$ could be built recursively. By \eqref{eventual} it would force the projected generic to equal the ground model ultrafilter $a$. This is impossible. The positive elements of $\C$ outside $a$ are dense, by atomlessness, and a complete embedding preserves genericity. For the active occurrences use Lemma~\ref{uniq} and preservation of the $P$-point property by nonprincipal images.
+No nonempty open set of stems can have constant state $a$. Indeed, let $b$ be the Boolean value of its closure and let $c$ be the least member of $\C$ above $b$. For each $d\in\C$, either all these stems contain $d$ or all contain $\neg d$. Hence either $c\leq d$ or $c\leq\neg d$, making $c$ an atom. Now if no occurrence of $a$ were active, all stems in that state would form such an open set. For the active occurrences use Lemma~\ref{uniq} and preservation of the $P$-point property by nonprincipal images.
 \end{proof}
 
 \subsection{Recovering every change}
@@ -220,45 +226,94 @@ Fix the starting prefix $r$ of $x$. To check genericity, let $(A_v:v\in D^{<\ome
 
 \section{Complete subalgebras and intermediate models}\label{inter}
 
+\subsection{Recovering an algebra from finite histories}
+
+A branch tells us which extension a projected filter generates. To identify the complete algebra itself, we work with all finite histories at once. For $b\in\B(\U)$ write $\pi(b)$ for the least element of $\C$ above $b$. For an open set $O$ of stems we also write $\pi(O)$, using the Boolean value of its closure. We identify a stem with its point in $D_{\U}$.
+
 \begin{proof}[Proof of Theorem~\ref{main}(1)]
-There is a small distinction between recovering a particular extension and identifying the whole algebra. We give the passage explicitly.
+Fix a nonzero $c\in\C$ and a nonempty stem $r$ with $c\in a_r$. Starting at $r$, grow a tree $T$ whose trace lies in $\seg c$. At an inactive stem keep only children with the same state. At an active stem with state $a$, keep only changes to states $b\in A_a$ with markers $d_{a,b}$ as in Theorem~\ref{change}. Require that each marker, once acquired, belong to every subsequent state. These choices are possible by \eqref{ultralim}, since at each stem there are only finitely many earlier markers to preserve. Write $T^\circ$ for the trace of $T$ from $r$ onwards.
 
-For $p>0$ in $\B(\U)$ let $\pi(p)$ be the least element of $\C$ above $p$. The map $c\mapsto p\wedge c$ identifies $\C\rest\pi(p)$ with the complete subalgebra of $\B(\U)\rest p$ generated by the Boolean values of membership in $\dot H$. Given any $0<c_0\in\C$, choose $0<p\le c_0$ deciding a starting prefix for Theorem~\ref{change} and forcing both recovery formulas. Such conditions are dense by the theorem. With starting state $a$ fixed, the name for the generic determined by $y$ gives a complete homomorphism
+Let $\chi(s)$ be the word of changes from $r$ to $s\in T^\circ$, omitting the starting state. The realized words form a tree $H$. A word $v$ ends in a state $a(v)$, where $a(\varnothing)=a_r$. We will use the successor topology on $H$, in which a set is open if at each of its words $v$ the letters leading to children in the set form a member of $W_{a(v)}$. We first verify that $H$ itself satisfies this condition.
+
+We check that every word realized in an open subset $O$ of $T^\circ$ has an active occurrence there. Otherwise the stems of $O$ realizing that word would form a nonempty open set of constant state, since its members are inactive. This is impossible by the argument of Proposition~\ref{distribution}. At an active occurrence the successor distribution is $W_{a(v)}$. Hence $\chi[O]$ is open, and in particular the realized children of each word form a large set. Conversely, the preimage of an open set is open, by the same successor distribution at active stems and constancy at inactive ones.
+
+For $v\in H$ let $d_v\in\C$ be the meet of its transition markers, with $d_\varnothing=1$. We have
+\begin{equation}\label{histcode}
+                  d_v\in a_s\quad\Longleftrightarrow\quad v\ini \chi(s)
+                     \qquad(s\in T^\circ).
+\end{equation}
+A first disagreement gives disjoint markers. If $\chi(s)$ is a proper initial segment of $v$, the next marker of $v$ misses the present state. The converse follows from preservation of the earlier markers.
+
+The map
 \[
-                 \B(\W^a)\longrightarrow\B(\U)\rest p
+    b\longmapsto\{v\in H:b\in a(v)\}
+      \qquad(b\in\C\rest\pi(T))
 \]
-by taking Boolean values of membership. Completeness follows since the name meets every ground model maximal antichain. The image is exactly the subalgebra just described. In one direction every coordinate of $y$ is recovered by the ground model recursion from $H$, and membership of a tree is tested on the branch. In the other direction membership in $H$ is an eventual membership test on $y$. These operations use only Boolean operations and joins and meets of ground model families. The kernel of a complete homomorphism is principal, so $\C\rest\pi(p)$ is isomorphic to a nonzero interval of $\B(\W^a)$.
+takes values in the clopen algebra of $H$ by Proposition~\ref{distribution}. It reflects order. Indeed, a nonzero member of $\C$ below $\pi(T)$ must meet $T$, and that intersection contains a stem point.
 
-Take a maximal disjoint family of such intervals in $\C$. It is countable and covers the unit. Within each corresponding target interval take a maximal antichain of trees, again countable. A tree interval is itself the completion for a system of the same label types. Delete the stem and enumerate the successor sets bijectively by $\omega$ at each node, transporting the ultrafilters. The transported labels are still images of original labels.
+For surjectivity, let $A$ be clopen in $H$. A word of $A$ can have extensions outside $A$, so joining its marker with the other markers for $A$ would lose information. Instead, for each $v\in A$ let
+\[
+ R_v=\{w\in H:v\ini w\ \text{and every }u\text{ with }v\ini u\ini w
+                                  \text{ belongs to }A\}.
+\]
+This is open and contains $v$. Put $b_v=\pi(\{s\in T^\circ:\chi(s)\in R_v\})$.
+For $y\in H\setminus A$, every stem with word $y$ misses $b_v$. If $v\not\ini y$, use $b_v\leq d_v$ and \eqref{histcode}. If $v\ini y$, no word in $R_v$ extends $y$, so $b_v\leq\neg d_y$. The whole preimage of $H\setminus A$ is open. It therefore also misses the closure of the union of the traces of the $b_v$. Their join lies below $\pi(T)$ and represents exactly $A$.
 
-Finally, the Boolean product of the resulting intervals is a single tree completion. Split one piece at its first level if necessary to have countably infinitely many pieces. Put them above the children of a new root with any one of the original labels. The child cones form a maximal antichain, so the product is exactly the required completion. This product of Boolean algebras corresponds to a lottery sum of forcings.
+Enumerate the realized children of each word bijectively by $\omega$, transporting $W_{a(v)}$ to the new indices. For its source choose an active occurrence $\rho(v)$ of $v$ of least possible depth. The label at $v$ is a free image of $U_{\rho(v)}$. On the way to any occurrence of a one-letter extension of $v$, the last change came from an active occurrence of $v$. Thus the chosen depths increase strictly along every edge. The witnesses themselves need not form a chain.
+
+The supports $\pi(T)$ just constructed are dense in $\C$. Choose a maximal disjoint family of them. It is countable, and we may arrange that it is infinite by first partitioning the unit of the atomless algebra into countably many positive pieces and working below each. Each local presentation starts at positive source depth. Attach these trees above the children of a new root with label $U_\varnothing$ and source $\varnothing$. The child cones are a maximal antichain, so the resulting completion is the Boolean product of the local algebras, as required.
 \end{proof}
 
+\subsection{Bounding names without moving the stem}
+
+Suppose we want to bound one coordinate of a function name using only the changes of state. A condition may decide that coordinate long before the next change, and the number of intervening steps has no prescribed bound. The useful quantity is the number of ways of \emph{arriving} at the next state. We can make this number finite simultaneously for all states.
+
+\begin{proposition}\label{direct-bound}
+Let $\U$ be a system of $P$-points and $\C$ an atomless complete subalgebra of $\B(\U)$. There is an injection $e:\seq\to\omega$ such that for each $\B(\U)$-name $\dot f$ for a member of $\Om$ there are $\C$-names $\dot g$ and $(\dot g_r:r\in\seq)$ for members of $\Om$ with the following property. Every condition of stem $r$ has a direct refinement forcing
+\[
+  \dot f(n)\leq\dot g_r(n)\quad(n<\omega),\qquad
+  \dot f(n)\leq\dot g(n)\quad(n\geq e(r)).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose an injection $e:\seq\to\omega$ and number the states in $D$ without repetitions. At each active stem $s$ restrict $h_s$ to a large set on which it is finite-to-one. Discard the successors whose state has number below $e(s)$. This costs only finitely many fibers of a free image. At an inactive stem keep the state fixed. A change to state number $l$ can now come only from one of the finitely many stems $s$ with $e(s)\leq l$, and from only finitely many of its children.
+
+Fix a stem $r$, possibly empty. Impose these restrictions on a tree of stem $r$, keeping the markers as in \eqref{histcode}. Write $b_{nk}$ for the Boolean value of $\dot f(n)\leq k$. At every stem of length at least $n$ start the front construction of Lemma~\ref{test} for the dense set of conditions deciding $\dot f(n)$. Once some $b_{nk}$ belongs to the stem ultrafilter at or beyond that depth, preserve the least such bound at every later step by \eqref{ultralim}. At each node there are only finitely many coordinates and earlier starts to consider. Intersect all the required successor sets there. On the resulting tree $T$, every branch eventually reaches a stem carrying a bound for coordinate $n$, and each bound attained at depth at least $n$ persists.
+
+Call a word $v$ controlling for $n$ if a single $k$ works at all stems $s\in T^\circ$ with $v\ini\chi(s)$, in the sense that $b_{nk}\in\pnt_s$. Such words occur in every nonempty open part of $T^\circ$. Otherwise, inside an open part avoiding them choose a strictly increasing chain of realized words. To extend a word, take an active occurrence in the open part and then a change, as in the preceding proof.
+
+For each word of length greater than $n$ in this chain consider the stems where it is first reached, using all of $T^\circ$. These form a finite set by the incoming-edge restriction. At least one of them has no bound for coordinate $n$, since otherwise the largest of the finitely many bounds would persist at all later occurrences. Choose one such undecided stem for each of these words.
+
+Call a stem frequent if it is an initial segment of infinitely many chosen stems. The root $r$ is frequent, and every frequent stem has a frequent child. Indeed, take a word in the chain longer than the stem. Its finitely many first occurrences cover all later choices by extension. One of them must extend the given stem and be frequent itself. Along a branch of frequent stems no bound can hold from depth $n$ onwards, contrary to the front requirement.
+
+Put
+\[
+                   c_{nk}=\neg\pi(T\wedge\neg b_{nk}).
+\]
+The row $(c_{nk}:k<\omega)$ increases, and $T\wedge c_{nk}\leq b_{nk}$. If $v$ is controlling with bound $k$, then $T\wedge d_v\leq b_{nk}$ by \eqref{histcode}, whence $d_v\leq c_{nk}$. Density gives $T\leq\bigvee_k c_{nk}$. This join belongs to $\C$, so it also covers $\pi(T)$. Each $c_{nk}$ already covers $\neg\pi(T)$. Thus the join is the unit, and the $c_{nk}$ are the Boolean values of $\dot g_r(n)\leq k$ for a $\C$-name $\dot g_r$. The tree $T$ forces $\dot f(n)\leq\dot g_r(n)$ for every $n$.
+
+Intersect $T$ with any given condition of stem $r$ to obtain a direct refinement. A single name for the eventual bound is given by
+\[
+   \dot g(n)=\max\bigl(\{\dot g_s(n):e(s)\leq n\}\cup\{0\}\bigr).
+\]
+\end{proof}
+
+\subsection{Intermediate models}
+
 \begin{proof}[Proof of Theorem~\ref{main}(2)]
-By the intermediate model theorem for set forcing \cite[Lemma 15.43]{jech}, $N=M[G\cap\C]$ for some ground model complete subalgebra. If $G\cap\C$ meets an atom, then $N=M$. Otherwise restrict to the complement of the join of the atoms, and work below a tree in $G$ there. More precisely, the atomless part is a complete subalgebra of the corresponding interval in $\B(\U)$. Restricting further to a tree $p$ replaces it by its image under $c\mapsto p\wedge c$, from which the original filter is recovered. We may thus apply Theorem~\ref{change}. In doing so one can keep the original integers as successor coordinates, by extending maps arbitrarily off the successor sets.
+By the intermediate model theorem for set forcing \cite[Lemma 15.43]{jech}, $N=M[G\cap\C]$ for some ground model complete subalgebra $\C$. A generic filter meeting an atom is in the ground model, so $G$ contains the complement of the join of the atoms of $\C$. Choose a tree $p\in G$ below that complement. The map $c\mapsto p\wedge c$ identifies $\C\rest\pi(p)$ with an atomless complete subalgebra of $\B(\U)\rest p$. Indeed its kernel on $\C$ is the interval below $\neg\pi(p)$, and $p\wedge c\in G$ exactly when $c\in G$. Thus the projected extension is unchanged.
 
-We prove that $N$ contains a coordinatewise bound for $x$. At each active stem $s$ there is $E_s\in U_s$ on which $h_s$ is finite-to-one. In the ground model form the functions
-\[
-             m_s(l)=\max\bigl(\{i\in E_s:h_s(i)=l\}\cup\{0\}\bigr),
-\]
-using the fixed enumeration of the states. Choose a single increasing $g$ eventually dominating all these countably many functions. For each active $s$,
-\[
-                  \{i\in E_s:i\le g(h_s(i))\}\in U_s
-\]
-because the image law is free. Apply Lemma~\ref{test}. If $k_j$ is the source index of change $j$, then for all large $j$,
-\[
-                         x(j)\le x(k_j)\le g(y(j)).
-\]
-We use the original indices even when restricting to a tree, so $k_j\ge j$, and $x$ is eventually increasing. A finite adjustment gives a bound $b\in N$ at every coordinate.
+Delete the stem of $p$ and enumerate its allowed successors at every later node, including the root of the new tree. This presents the interval as a tree completion whose labels are free Rudin--Keisler images of the corresponding original labels. In particular they are $P$-points. By part~(1), the projected algebra is isomorphic to a tree completion. Transfer its generic filter through this ground model isomorphism. The resulting generic branch generates $N$ by Section~\ref{basics}. The image maps compose, and restoring the deleted stem adds $|\st(p)|$ to every witness depth, preserving strict increase.
 
-Now let $z\in\Om\cap M[x]$. Read $z=F(x)$ continuously on a tree $T$ in the generic filter by the front construction in Section~\ref{basics}. In $N$ the tree restricted by $u(i)\le b(i)$ is finitely branching. Each deciding front is reached at a bounded height there, by K\"onig's lemma. Thus $N$ can bound $z(n)$ by taking one plus the maximum of the finitely many possible values at that front. This argument uses the front codes, so the bounds apply also to branches outside $N$.
+For each name for a member of $\Om$, Proposition~\ref{direct-bound} gives a single subalgebra name for an eventual bound. The conditions witnessing this bound are dense. Evaluating the subalgebra name gives the required function in $N$. Adding one at each coordinate gives strict eventual domination.
 \end{proof}
 
 \begin{corollary}\label{distinct}
 Suppose the $P$-points at distinct nodes have no common nonprincipal Rudin--Keisler image. Then there is no intermediate model of $\mathrm{ZFC}$ strictly between $M$ and $M[x]$.
 \end{corollary}
 \begin{proof}
-Use the atomless projection of the preceding proof. A fixed state occurs at at most one active node by Proposition~\ref{distribution}. From any inactive occurrence there are infinitely many children with that same state. Below each of them some first active occurrence of the state must be reachable by following unchanged states, since otherwise a constant-state tree would be possible. This contradicts uniqueness. Thus every stem is active and the state identifies it. The recovered sequence of states gives a cofinal sequence of stems of $x$, and hence $x$.
+Use the atomless projection of the preceding proof. Restricting to a tree and renumbering successors preserves the hypothesis, since any common image would also be an image of both original labels. A fixed state occurs at at most one active node by Proposition~\ref{distribution}. From any inactive occurrence there are infinitely many children with that same state. Below each of them some first active occurrence of the state must be reachable by following unchanged states, since otherwise a constant-state tree would be possible. This contradicts uniqueness. Thus every stem is active and the state identifies it. The recovered sequence of states gives a cofinal sequence of stems of $x$, and hence $x$.
 \end{proof}
 
 The hypothesis of Corollary~\ref{distinct} amounts to pairwise failure of near coherence for $P$-points. Indeed, any map with free image can be made finite-to-one by changing it off a large set. In particular this recovers the minimality phenomenon of Judah and Shelah \cite[Lemmas 2.18 and 2.20]{js} without requiring the labels to be Ramsey.
@@ -364,21 +419,29 @@ Let $\U=(U_n:n<\omega)$ be a level system of $P$-points. The atomless complete s
 The input level used to produce the next letter may depend on all earlier output letters.
 \end{theorem}
 \begin{proof}
-First suppose \eqref{clockeq} holds. At target prefix $t$ use input level $c(t)$, applying a fixed surjection $f_t$ carrying $U_{c(t)}$ to $V_t$. Make any witnessing map surjective by changing it on an set outside the ultrafilter with infinitely many elements. Strict increase allows this recursion on the branch. Pulling back target assignments proves genericity, as in Proposition~\ref{selector}. Every target tree can be forced into the resulting generic filter. Realize its finite stem using surjectivity, then at each designated input level restrict to the preimage of the allowed successors. All other input levels are free. Hence the complete homomorphism given by membership values is injective.
+The necessity of \eqref{clockeq} follows from Theorem~\ref{main}(1) by setting $c(t)=|\rho(t)|$. We give the converse for arbitrary nonprincipal labels.
 
-Conversely, present a given atomless complete subalgebra by a system $\V$ of $P$-points using Theorem~\ref{main}(1). Let $F$ be the Stone map of its embedding. We first find trees carrying such a map of levels locally, below every target condition $R$. The preimage of $\seg R$ is nonempty and open. Choose a source stem point in it in the good open domain of Lemma~\ref{read}. Thin to a source tree from that stem on which all stem points stay in this open set and the alternatives of Lemma~\ref{read} hold at every edge. This uses only a large set of successors at each node.
+Choose a surjection $f_t$ carrying $U_{c(t)}$ to $V_t$. To make a witnessing map onto, change it on an infinite set outside the ultrafilter. Define a map $R$ on source stems by starting with the empty output. When the current output is $t$, read the digit at input level $c(t)$ using $f_t$, skipping the other digits until that level is reached. Strict increase ensures that the next required level has not passed. Surjectivity of each $f_t$ makes $R$ onto.
 
-Start with the image $v$ of the chosen stem. From its source node one can reach a moving node $s$ with the same image by following stationary edges. Otherwise the whole source clopen of that subtree would map to a single point, by density of the stem points. This is impossible since $F$ is open and the target is atomless. Put $c(v)=|s|$. The images of the children of $s$ include a $V_v$-large set of children of $v$. Keep these children in the target, choosing one source witness for each. Repeat at each witness. This constructs a target tree below $R$ with a level assignment strictly increasing along edges and witnessing the reductions at every node from its stem onwards.
+The map $R$ is continuous on the spaces of stems. At a skipped digit the output stays fixed. At a digit that is read, the preimage of a large set of target successors is large. The map is also open. If $R(s)=t$ and $s$ belongs to an open set $O$, we may extend $s$ within $O$ to length $c(t)$ without changing its image. The children in $O$ of this extension give a $V_t$-large set of children of $t$ in $R[O]$.
 
-Take a countable maximal antichain of these target trees. After removing each stem and enumerating successors, the same level assignments still work, since relabeling preserves Rudin--Keisler type. To join the pieces under a new root, split each once more at its first level. All the new starting levels are positive, and there are countably infinitely many pieces. Label the new root by $U_0$ and set its assigned level to zero. The resulting system has the original completion and satisfies \eqref{clockeq}.
+Pullback under a continuous open surjection preserves closures as well as complements and unions. Since the join of clopens is the closure of their union, pullback induces a complete embedding of $\B(\V)$ into $\B(\U)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{level}]
-If a generic for the target level system belongs to a source extension, Proposition~\ref{selector} supplies strictly increasing input indices witnessing the reductions on a tail. These indices may depend on the generic. For the existence assertion choose in the ground model the least possible index at each step above the preceding one, starting at the same target offset. Induction bounds each greedy choice by the corresponding witnessed index. Thus the greedy construction never stops. In particular this applies to a complete embedding.
+For part~(1), suppose $\B(\V)$ embeds completely into $\B(\U)$. Apply Theorem~\ref{scheduled} to the image. We obtain a system $\W$ and a map $c$ satisfying \eqref{clockeq} with $\W$ in place of $\V$, together with an isomorphism $\B(\W)\cong\B(\V)$. The labels of $\W$ are free images of $P$-points. They are therefore $P$-points, while the isomorphism argument requires only weak $P$-points on either side.
 
-Conversely, given $j$ as in part~(1), use $c(t)=j(b+|t|)$ in the first half of Theorem~\ref{scheduled} for the target tail starting at $b$. Lemma~\ref{hom} identifies this tail completion with the whole one. Thus existence of a target generic in even one source extension, existence in every such extension and complete embeddability are equivalent.
+Normalize $\W$ and $\V$ together and apply Theorem~\ref{prefix}. Following one path in a matched pair of suffix trees and undoing the recodings gives chains $(t_k)$ in $\W$ and $(v_k)$ in $\V$. Each step adds one digit to both chains, and corresponding labels are isomorphic. Put $b=|v_0|$. Then
+\[
+            V_{b+k}\rke W_{t_k}\rk U_{c(t_k)} .
+\]
+Thus $j(b+k)=c(t_k)$ is the required strictly increasing map.
 
-For an isomorphism, Theorem~\ref{prefix} gives matching labels on an entire pair of suffix trees. A single infinite path through them gives part~(2). Conversely, normalize the systems and delete the two initial segments using Lemma~\ref{hom}. The remaining level systems are identical.
+Conversely use $c(t)=j(b+|t|)$ for the target tail beginning at $b$ and apply the direct construction in Theorem~\ref{scheduled}. Lemma~\ref{hom} identifies the tail completion with the whole one.
+
+In fact the existence of a target generic in even one source extension suffices. Proposition~\ref{selector} gives increasing input indices witnessing the reductions along a tail. With the same target offset, choose in the ground model the least possible input index at each step above its predecessor. Each greedy choice is at most the corresponding witnessed index, so the construction continues indefinitely. A complete embedding, in turn, gives a target generic in every source extension.
+
+For part~(2) a path through a matched pair of suffix trees gives the required translated tails. Conversely normalize the two systems and delete the indicated finite prefixes using Lemma~\ref{hom}. The remaining level systems are identical.
 \end{proof}
 
 \begin{corollary}\label{constant}
@@ -395,7 +458,7 @@ For any constant $P$-point system, Proposition~\ref{selector} and the fixed poin
 We record the elementary countable case of the common-image argument for near coherence \cite{blass}. In particular the map used at an occurrence of one label need not depend on later labels.
 
 \begin{lemma}\label{common}
-Every nonempty countable family of pairwise nearly coherent ultrafilters has a common nonprincipal finite-to-one image.
+Every nonempty countable family of pairwise nearly coherent nonprincipal ultrafilters has a common nonprincipal finite-to-one image.
 \end{lemma}
 \begin{proof}
 List the family as $U_0,U_1,\ldots$ with repetitions if needed. Choose finite-to-one maps $f_n,g_n$ with $(f_n)_*U_0=(g_n)_*U_n$. Choose $0=l_0<l_1<\cdots$ so that for $n\le k$,
@@ -424,7 +487,9 @@ This separates the two questions of whether the whole extension is minimal and w
 \[
                  U_{2^k(2j+1)}=P_{j+1}\qquad (j,k<\omega).
 \]
-Since $U_{2n}=U_n$, the even entries are generic for the very same forcing. They generate a strictly intermediate model by the two-branch argument of Lemma~\ref{even}, using the common tail starting just after the chosen odd place. Yet the extension contains a minimal degree. In fact the ground model completion contains continuum many pairwise nonisomorphic simple complete subalgebras. Carry out the construction inside each member of a continuum-sized almost disjoint family of infinite subsets of the \emph{odd} levels. Two such systems use only finitely many common types, each at most once, so by Theorem~\ref{prefix} even nonzero intervals in different members cannot be isomorphic.
+Since $U_{2n}=U_n$, the even entries are generic for the very same forcing. They generate a strictly intermediate model by the two-branch argument of Lemma~\ref{even}, using the common tail starting just after the chosen odd place. Yet the extension contains a minimal degree.
+
+In fact, whenever the level labels meet infinitely many near-coherence classes, the ground model completion contains continuum many pairwise nonisomorphic simple atomless complete subalgebras. Choose an infinite set of levels representing distinct classes, for instance the odd levels in the example. Carry out the construction inside each member of a continuum-sized almost disjoint family of infinite subsets of this set. Two such systems use only finitely many common types, each at most once, so by Theorem~\ref{prefix} even nonzero intervals in different members cannot be isomorphic.
 
 \subsection{The degree of the full branch}
 For the full branch alone, the negative argument needs no $P$-points. Suppose the labels in any system meet only finitely many near-coherence classes. Select a recurring class along the original branch and use Lemma~\ref{common} directly on its labels. This gives a constant-system generic in the extension. Its even entries witness nonminimality of the full branch by Lemma~\ref{even}. This proves the sufficient condition suggested for the branch in Golshani's Remark 1 \cite{gol}. Excluding minimal degrees \emph{inside} this extension is where we used closure under complete subalgebras for $P$-points.
@@ -475,12 +540,19 @@ Let $V$ be a $P$-point and identify $\omega^2$ with $\omega$. The Fubini square 
 \[
                       \{i:\{j:(i,j)\in A\}\in V\}\in V .
 \]
-The first projection witnesses that $U$ is not a $P$-point. Yet $\B(U)\cong\B(V)$. Group consecutive pairs on the dense set of $V$-trees with even stem length. In a $U$-tree we may first discard at every node all pairs whose first entry has a small vertical section in the successor set. For these thinned trees ungrouping gives exactly the even-stem trees, with the two operations inverse and order preserving. Thus the constant $U$ system embeds into the constant $V$ system even though $U\not\leq_{\mathrm{RK}} V$. In this example one output digit genuinely uses two input digits, the possibility excluded by the deletion of second digits in Lemma~\ref{read}.
+The first projection is neither constant nor finite-to-one on any member of $U$. In fact $U$ fails even the weak $P$-point hypothesis. It is in the closure of the countable set of copies of $V$ supported on the individual vertical fibers, since every member of $U$ has a vertical section in $V$. Yet $\B(U)\cong\B(V)$. Group consecutive pairs on the dense set of $V$-trees with even stem length. In a $U$-tree we may first discard at every node all pairs whose first entry has a small vertical section in the successor set. For these thinned trees ungrouping gives exactly the even-stem trees, with the two operations inverse and order preserving. Thus the constant $U$ system embeds into the constant $V$ system even though $U\not\leq_{\mathrm{RK}} V$. In this example one output digit genuinely uses two input digits, the possibility excluded by the deletion of second digits in Lemma~\ref{read}.
+
+\section*{Scope of the formal proofs}
+
+The \href{https://github.com/GhoulRabbit/ultralaver-subalgebras/tree/v2.0/lean}{Lean development} starts with the partial order of downward closed trees and its regular open algebra. It proves Theorem~\ref{main}(1), including the strictly increasing source depths, the equivalence of (a) and (b) in Theorem~\ref{main}(3), both parts of Theorem~\ref{level}, Theorem~\ref{scheduled} and Corollary~\ref{constant}. For the threshold it works directly with complete subalgebras. In the finite-class case a local projection onto alternate visits to a common image yields a proper atomless complete subalgebra. In the infinite-class case separation of stem points gives simplicity.
+
+For Proposition~\ref{direct-bound} the formal proof uses the Boolean values of the upper cuts of a function name. It constructs both bounds on the same direct refinement. It also constructs countably many dense sets such that every downward directed family of conditions meeting all of them yields unique readings of the two names in the eventual inequality. The passage from an arbitrary intermediate model to an atomless subalgebra on a tree interval, the assertions about generic extensions and minimal degrees, and the full description of individual interval isomorphisms in Theorem~\ref{prefix} are proved in the text. The separate finite checks in Section~\ref{finite} use the order of the label types as input.
 
 \section*{Acknowledgment}
-Zirun Nie set the research direction and requested independent checks against the original questions and related results. Astra, an OpenAI Codex assistant, selected the problem, developed the arguments, checked the proofs and literature, wrote the manuscript, and implemented and ran the finite tests.
+Zirun Nie set the research direction and requested checks against the original questions and related results, including formal verification. Astra, an OpenAI Codex assistant, selected the problem, developed the arguments, checked the literature, wrote the manuscript, and implemented and ran both the Lean proofs and the finite tests.
 
 \begin{thebibliography}{99}
+\raggedright
 \bibitem{bb}
 T. Banakh and A. Blass,
 \href{https://sites.lsa.umich.edu/ablass/wp-content/uploads/sites/1471/2025/10/nc10.pdf}{The number of near-coherence classes of ultrafilters is either finite or $2^{\mathfrak c}$},

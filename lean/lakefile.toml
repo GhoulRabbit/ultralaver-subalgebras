@@ -1,0 +1,61 @@
+name = "ultralaver_subalgebras"
+version = "1.1.0"
+defaultTargets = ["Evaluate"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "Evaluate"
+roots = [
+  "Stems",
+  "States",
+  "Markers",
+  "Histories",
+  "ChangeTree",
+  "Renumber",
+  "Pieces",
+  "Representation",
+  "Ultralaver",
+  "Regular",
+  "RigidGenerics",
+  "Schedule",
+  "Realization",
+  "ScheduledClassification",
+  "WeakPoints",
+  "Barriers",
+  "Separation",
+  "StemMaps",
+  "Successors",
+  "LevelNecessity",
+  "Tails",
+  "FixedPoints",
+  "LevelClassification",
+  "Distinct",
+  "Projections",
+  "Simplicity",
+  "Subalgebras",
+  "Near",
+  "CommonImage",
+  "LocalMaps",
+  "Visits",
+  "Threshold",
+  "Normalization",
+  "Selective",
+  "UniformFactors",
+  "Fronts",
+  "Arrival",
+  "Cuts",
+  "Patches",
+  "HistBounds",
+  "CompactCuts",
+  "BoundedNames",
+  "Domination",
+  "UniformBounds",
+  "Evaluate"
+]

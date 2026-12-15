@@ -1,18 +1,26 @@
 # Complete subalgebras of ultralaver forcing
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 15 December 2026 · Version 1.0
+Zirun Nie · Qiuzhen College, Tsinghua University · 15 December 2026 · Version 2.0
 
-[Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/ultralaver-subalgebras/) · [TeX source](paper.tex)
+[Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/ultralaver-subalgebras/) · [TeX source](paper.tex) · [Lean proofs](lean/README.md) · [Axiom audit](lean/verification.txt)
 
 ## When does an ultralaver extension contain a minimal degree?
 
-If a P-point is assigned to each level, a real of minimal degree over the ground model occurs exactly when the labels meet infinitely many near-coherence classes. In the finite case, every intermediate extension strictly above the ground contains a constant-system generic. In the infinite case, the completion contains continuum many pairwise nonisomorphic simple complete subalgebras. Section 7 gives an example where even coordinates reproduce the full forcing inside a strictly intermediate extension, while an adaptive choice of coordinates yields a minimal degree.
+If a nonprincipal P-point is assigned to each level, a real of minimal degree over the ground model occurs exactly when the labels meet infinitely many near-coherence classes. In the finite case, every intermediate extension strictly above the ground contains a constant-system generic. In the infinite case, the completion contains continuum many pairwise nonisomorphic simple atomless complete subalgebras. In the example in Section 7, the even coordinates reproduce the forcing in a strictly intermediate extension, while an adaptive choice of coordinates yields a minimal degree.
 
-Every atomless complete subalgebra of a P-point system, including one with labels that depend on the entire stem, has a tree presentation by nonprincipal images of the labels. Every intermediate model strictly above the ground bounds all functions in the original extension. For two level systems, complete embeddability amounts to matching a target tail in order to a subsequence of the source by Rudin–Keisler reductions. For weak P-points, isomorphism is exactly agreement of type sequences up to a translation of tails. Theorem 5.4 gives the local form of each isomorphism.
+Even when the labels depend on the entire stem, every atomless complete subalgebra is a tree completion. A projected branch may skip arbitrarily many input digits. Recording changes of state recovers the algebra and lets us choose the original labels witnessing the Rudin–Keisler reductions at strictly increasing depths.
+
+For two level systems, a complete embedding of the target algebra into the source algebra amounts to matching a tail of the target with a subsequence of the source by Rudin–Keisler reductions. Here the source uses P-points and the target need only use weak P-points. For weak P-points on both sides, isomorphism is exactly agreement of label types on translated tails.
+
+## What changed in version 2.0?
+
+Version 2.0 adds the increasing depths in Theorem 1.1(1), weakens the target hypothesis in Theorem 1.2(1) and gives a uniform bound in Proposition 4.1. For each ambient function name, one name in the subalgebra works below a direct refinement of every tree. The bound holds from the code of the stem onwards. A second name depending on the stem works on the same refinement at every coordinate.
+
+[Version 1.0](https://github.com/GhoulRabbit/ultralaver-subalgebras/tree/3646a27dd65d7fd840cc75925bf0f5e410061750) · [First PDF](https://github.com/GhoulRabbit/ultralaver-subalgebras/blob/3646a27dd65d7fd840cc75925bf0f5e410061750/paper.pdf)
 
 ## 树强迫扩张何时含有极小度的实数？
 
-每层指定一个 P 点时，扩张中出现相对基模型的极小度实数，当且仅当这些标签落入无穷多个近相干类。允许超滤子依赖整个有限前缀时，无原子的完全子代数仍可由一棵标有 P 点的树表示。对于逐层指定的两套系统，完全嵌入由 Rudin–Keisler 归约和子序列刻画。同构要求两列类型平移后尾部相同，这一判据对弱 P 点也成立。第 7 节还区分了整个通用分支具有极小度和扩张内部存在极小度。
+对每层指定一个非主 P 点的 ultralaver 强迫，扩张中存在相对基模型的极小度实数，当且仅当这些标签落入无穷多个近相干类。即使标签依赖整个有限前缀，无原子的完全子代数仍有树表示。新版证明可以在沿分支严格递增的深度上选取原树标签，经 Rudin–Keisler 归约得到新标签。命题 4.1 还给出一个对所有树通用的支配名。对任意给定的树，保持树干不变作一次加细，从树干编码指定的坐标起，这个支配名就给出了原函数名的上界。
 
 ## Relation to earlier work
 
@@ -22,14 +30,18 @@ Judah and Shelah studied minimality with nonisomorphic Ramsey labels. Dow, Gubbi
 
 ## Verification and scope
 
-The finite-state test in Section 8.3 is checked against productive closed walks for 28,899 ordered comparisons, translated periodic tails for 15,876 word pairs, and exhaustive component assignments for 961 product pairs. The program assumes the order of the labels and the large transitions. The infinite forcing results are proved in the text.
+Lean checks Theorem 1.1(1), the equivalence of (a) and (b) in Theorem 1.1(3), both parts of Theorem 1.2, Proposition 4.1 in Boolean upper-cut form, Theorem 6.2 and Corollary 6.3. It also proves a dense-set criterion for reading the eventual bound in Theorem 1.1(2). The passage to actual intermediate models, generic branches and minimal degrees, as well as the full description of individual interval isomorphisms in Theorem 5.4, is given in the text.
 
-Run `python verify.py` with Python 3.10 or later and the standard library. [Verification code](verify.py) · [Recorded output](verification.txt). To build the paper, run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math installed.
+The check rebuilds all 45 modules with Lean 4.19.0 and audits 381 named proofs. The recorded dependencies are confined to propositional extensionality, classical choice and quotient soundness. See the [proof guide](lean/README.md) for the definitions, theorem names and build instructions. The [recorded audit](lean/verification.txt) includes the SHA-256 digest of every Lean source.
 
-Zirun Nie set the research direction and requested checks against the original questions and related results. Astra, an OpenAI Codex assistant, selected the problem, developed the arguments, checked the proofs and literature, wrote the paper and ran the accompanying tests. This is a research preprint.
+The separate Python test for Section 8.3 compares the criteria with productive closed walks for 28,899 ordered comparisons, translated periodic tails for 15,876 word pairs and exhaustive component assignments for 961 product pairs. It takes the order of the labels and the large transitions as inputs. Run `python verify.py` with Python 3.10 or later and the standard library. [Verification code](verify.py) · [Recorded output](verification.txt).
 
-PDF SHA-256 `523278eea5a438dbfe341cf4de010c873435bf57b6e853ca07f7b738561559ed`.
+To build the [paper](paper.pdf), run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math installed.
+
+PDF SHA-256 `66c6aa4b084990d7eed348dc8ff49ad00b3a32d0f2abb40033fd440c39be7027`.
+
+Zirun Nie set the research direction and requested checks against the original questions and related results, including formal verification. Astra, an OpenAI Codex assistant, selected the problem, developed the arguments, checked the literature, wrote the manuscript, and implemented and ran both the Lean proofs and the finite tests. This is a research preprint.
 
 ## Citation
 
-Zirun Nie. Complete subalgebras of ultralaver forcing. Preprint, version 1.0, 15 December 2026. https://ghoulrabbit.github.io/ultralaver-subalgebras/
+Zirun Nie. Complete subalgebras of ultralaver forcing. Preprint, version 2.0, 15 December 2026. https://ghoulrabbit.github.io/ultralaver-subalgebras/
