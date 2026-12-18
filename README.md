@@ -38,7 +38,7 @@ The separate Python test for Section 8.3 compares the criteria with productive c
 
 To build the [paper](paper.pdf), run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math installed.
 
-PDF SHA-256 `66c6aa4b084990d7eed348dc8ff49ad00b3a32d0f2abb40033fd440c39be7027`.
+PDF SHA-256 `ebcfb1f818c30e04411fa28e94724a86b6e8cf31eee88dfcba6b7ed78e79858b`.
 
 Zirun Nie set the research direction and requested checks against the original questions and related results, including formal verification. Astra, an OpenAI Codex assistant, selected the problem, developed the arguments, checked the literature, wrote the manuscript, and implemented and ran both the Lean proofs and the finite tests. This is a research preprint.
 
