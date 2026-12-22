@@ -48,7 +48,7 @@
 \noindent\textbf{Abstract.}
 Every atomless complete subalgebra of the Boolean completion of an ultralaver forcing with $P$-point labels is again the completion of such a forcing. We obtain its labels as Rudin--Keisler images at strictly increasing source depths. A projection can conceal arbitrarily many steps of a branch. We recover the projected algebra from the successive changes of state and use the finitely many possible arrivals at each change, after thinning, to bound function names by names in the subalgebra. A single bound works eventually below a direct refinement of every condition. For labels depending only on the level, the extension contains a real of minimal degree exactly when the labels meet infinitely many near-coherence classes. Complete embeddings between level systems are characterized by increasing subsequences in the Rudin--Keisler order, and isomorphism by agreement of label types on translated tails. The embedding criterion requires only weak $P$-points in the target.
 
-\section{Three ways to read a branch}
+\section{Branch projections and complete subalgebras of ultralaver forcing}
 
 Suppose a tree chooses successive integers according to a fixed Ramsey ultrafilter. Keeping the even entries of a generic branch gives another generic and loses information. Dropping just the first entry also gives a generic, but the missing integer can be supplied in the ground model. A third possibility arises when each node has its own Ramsey ultrafilter and no two of these ultrafilters are isomorphic. Then every new real recovers the entire extension. The first and third phenomena occur in Judah and Shelah's work on minimal degrees \cite[\S\S1--2]{js}.
 
@@ -196,7 +196,7 @@ Each $W_a$ occurs at an active stem.
 No nonempty open set of stems can have constant state $a$. Indeed, let $b$ be the Boolean value of its closure and let $c$ be the least member of $\C$ above $b$. For each $d\in\C$, either all these stems contain $d$ or all contain $\neg d$. Hence either $c\leq d$ or $c\leq\neg d$, making $c$ an atom. Now if no occurrence of $a$ were active, all stems in that state would form such an open set. For the active occurrences use Lemma~\ref{uniq} and preservation of the $P$-point property by nonprincipal images.
 \end{proof}
 
-\subsection{Recovering every change}
+\subsection{Recovery of successive changes}
 
 Identify the countably infinite set $D$ with $\omega$ by a fixed enumeration. Given a starting state $a$, use $W_a$ at the root of $D^{<\omega}$, and at any nonempty sequence use $W_b$ where $b$ is its last state. Denote the resulting system by $\W^a$.
 
@@ -359,7 +359,7 @@ Conversely choose a name for $y\in M[x]$ and a condition $p$ in the generic filt
 The resulting target nodes form a nested sequence, growing at most one place per step. They cannot stabilize at $v$, since \eqref{eventual} applied to $h(c)$ for each $c$ would then give the ground model ultrafilter $\pnt_v$ as the generic filter. The union of the nodes is $y$, by the same argument applied to each target cone. Start after the last error with the corresponding finite prefix. The choices in Lemma~\ref{read} form the required ground model table.
 \end{proof}
 
-\subsection{What changes under an isomorphism}
+\subsection{Invariants under isomorphism}
 
 Normalize the two systems together. Choose one representative of each isomorphism type among their labels. At a node $s$ permute its children by a permutation carrying $U_s$ to its representative, transporting the whole subtree with each child. Do this recursively. This ground model tree bijection preserves forcing, and a branch $x$ and its normalized version $\bar x$ generate the same extension. In the normalized systems isomorphic labels are equal. Labels below are always read at the transported nodes.
 
@@ -396,7 +396,7 @@ Under the assumption of Corollary~\ref{distinct}, $\B(\U)$ is simple.
 By Theorem~\ref{prefix} it is rigid. Indeed, equality of labels forces equality of the nodes, so each local prefix replacement is the identity. Let $\C$ be an atomless complete subalgebra. If $b\notin\C$, the projections $\pi(b)$ and $\pi(\neg b)$ to $\C$ overlap. Otherwise $b=\pi(b)$. Take a $\C$-generic meeting the overlap and lift it in a further extension to two $\B(\U)$-generics, one containing $b$, one containing $\neg b$. Such lifts are obtained by the two quotient forcings below the indicated conditions. The common projected generic is new, so by Corollary~\ref{distinct} both lifts generate the same extension. This contradicts rigidity by the Vopěnka--Hájek theorem.
 \end{proof}
 
-\section{Which subalgebras occur in a level system?}\label{clock}
+\section{Classification of subalgebras in a level system}\label{clock}
 
 We use homogeneity in the strong sense that every nonzero interval of the completion is isomorphic to the entire completion.
 
@@ -534,7 +534,7 @@ For a pair of cycles the embedding test follows from Theorem~\ref{level}, since 
 
 For example, use incomparable labels $A,B$. A source with cycles $AB$ and $A$ has room for $AB$ on a nonzero interval, but admits no unital complete embedding of the single target $AB$. The $A$ component would be left with no image to carry the unit. Even if the cycle $A$ is entered only by an exceptional digit, it must be retained. The accompanying code checks the two finite tests given the accessible states, large transitions and order of the label types.
 
-\subsection{Why a single step can fail}
+\subsection{Obstructions to a single-step construction}
 Let $V$ be a $P$-point and identify $\omega^2$ with $\omega$. The Fubini square $U=V\otimes V$ consists of the sets $A$ such that
 \[
                       \{i:\{j:(i,j)\in A\}\in V\}\in V .
@@ -548,7 +548,7 @@ The \href{https://github.com/GhoulRabbit/ultralaver-subalgebras/tree/v2.0/lean}{
 For Proposition~\ref{direct-bound} the formal proof uses the Boolean values of the upper cuts of a function name. It constructs both bounds on the same direct refinement. It also constructs countably many dense sets such that every downward directed family of conditions meeting all of them yields unique readings of the two names in the eventual inequality. The passage from an arbitrary intermediate model to an atomless subalgebra on a tree interval, the assertions about generic extensions and minimal degrees, and the full description of individual interval isomorphisms in Theorem~\ref{prefix} are proved in the text. The separate finite checks in Section~\ref{finite} use the order of the label types as input.
 
 \section*{Acknowledgment}
-Zirun Nie set the research direction and requested checks against the original questions and related results, including formal verification. Astra, an OpenAI Codex assistant, selected the problem, developed the arguments, checked the literature, wrote the manuscript, and implemented and ran both the Lean proofs and the finite tests.
+I set the research direction and requested checks against the original questions and related results, including formal verification. Astra, an AI assistant from OpenAI, selected the problem, developed the arguments, checked the literature, wrote the manuscript, and implemented and ran both the Lean proofs and the finite tests.
 
 \begin{thebibliography}{99}
 \raggedright
